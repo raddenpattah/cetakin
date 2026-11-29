@@ -1,0 +1,42 @@
+---
+interface Props {
+	homePrefix?: string;
+}
+
+const { homePrefix = "" } = Astro.props;
+const homeHref = (anchor: string) => `${homePrefix}${anchor}`;
+---
+
+<footer class="bg-navy text-white">
+	<div class="mx-auto max-w-7xl px-5 pb-6 pt-10 sm:px-8 sm:pt-12 lg:px-12">
+		<div class="grid gap-9 border-b border-white/15 pb-9 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+			<div class="max-w-sm">
+				<a href={homeHref("#beranda")} class="inline-flex items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange" aria-label="CETAKIN — kembali ke beranda">
+					<span class="flex size-9 items-center justify-center rounded-full bg-ink-orange text-base font-black text-navy" aria-hidden="true">C</span>
+					<span class="text-xl font-black tracking-[-0.07em]">CETAKIN<span class="text-ink-orange">.</span></span>
+				</a>
+				<p class="mt-4 text-sm leading-6 text-white/65">Ide Bagus, Cetak Bagus.<br />Ruang temu ide dan dunia cetak Indonesia.</p>
+			</div>
+			<div>
+				<h2 class="text-sm font-bold">Jelajahi</h2>
+				<ul class="mt-4 grid gap-3 text-sm text-white/65">
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href="/produk/">Katalog produk</a></li>
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href="/layanan/">Teknik dan layanan</a></li>
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href={homeHref("#kategori")}>Kategori utama</a></li>
+				</ul>
+			</div>
+			<div>
+				<h2 class="text-sm font-bold">Baca & kenali</h2>
+				<ul class="mt-4 grid gap-3 text-sm text-white/65">
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href="/artikel/">Artikel</a></li>
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href="/panduan/">Persiapan file</a></li>
+					<li><a class="hover:text-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange" href={homeHref("#tentang")}>Tentang CETAKIN</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="flex flex-col gap-2 pt-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+			<p>Platform kreatif dan informasi sablon serta percetakan.</p>
+			<p>© {new Date().getFullYear()} CETAKIN. Ide Bagus, Cetak Bagus.</p>
+		</div>
+	</div>
+</footer>

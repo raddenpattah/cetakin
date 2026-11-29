@@ -1,0 +1,166 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const fileChecklist = [
+	"Konfirmasi ukuran jadi, orientasi, jumlah halaman, dan area cetak.",
+	"Periksa ejaan, posisi elemen, nomor telepon, tautan, dan kode QR.",
+	"Sematkan font atau ubah menjadi outline bila alur kerja meminta.",
+	"Ikuti spesifikasi bleed, area aman, profil warna, dan format file dari penyedia jasa.",
+	"Minta proof untuk memeriksa konten, ukuran, dan warna sebelum produksi penuh.",
+];
+---
+
+<BaseLayout
+	title="Panduan Persiapan File Cetak"
+	description="Panduan praktis format file, resolusi, RGB dan CMYK, bleed, area aman, font, transparansi, serta persiapan desain untuk sablon dan digital printing."
+>
+	<SiteHeader homePrefix="/" />
+	<header class="border-b border-navy/10 bg-warm-cream">
+		<div class="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-12">
+			<Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Panduan persiapan file", href: "/panduan/" }]} />
+		</div>
+		<div class="mx-auto max-w-7xl px-5 pb-10 pt-5 sm:px-8 sm:pb-14 lg:px-12">
+			<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Bekal sebelum produksi</p>
+			<h1 class="mt-3 max-w-4xl text-4xl font-black tracking-[-0.055em] text-navy sm:text-5xl">Siapkan file, samakan ekspektasi.</h1>
+			<p class="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
+				Persyaratan teknis berbeda antar mesin dan penyedia jasa. Gunakan panduan ini sebagai daftar pemeriksaan awal, lalu minta template dan spesifikasi final sebelum menyiapkan file produksi.
+			</p>
+		</div>
+	</header>
+
+	<main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+		<nav aria-label="Isi panduan" class="mb-10 flex flex-wrap gap-2">
+			<a href="#file-desain" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Format file</a>
+			<a href="#resolusi" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Resolusi</a>
+			<a href="#rgb-cmyk" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Warna</a>
+			<a href="#bleed-area-aman" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Bleed dan area aman</a>
+			<a href="#font-transparansi" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Font dan transparansi</a>
+			<a href="#teknik-cetak" class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy hover:border-ink-orange focus-visible:outline-2 focus-visible:outline-ink-orange">Sablon dan digital</a>
+		</nav>
+
+		<div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
+			<div class="space-y-10">
+				<section id="file-desain" class="scroll-mt-6" aria-labelledby="file-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">01 / Format file</p>
+					<h2 id="file-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Pilih format sesuai isi desain.</h2>
+					<div class="mt-4 grid gap-3 sm:grid-cols-2">
+						<article class="rounded-2xl border border-navy/10 bg-white p-5">
+							<h3 class="font-bold text-navy">Artwork vektor</h3>
+							<p class="mt-2 text-sm leading-6 text-slate-600">PDF, AI, EPS, atau format vektor yang disepakati cocok untuk logo, teks, garis, dan ilustrasi yang perlu tetap tajam saat diskalakan. Pastikan semua elemen tertaut atau tertanam.</p>
+						</article>
+						<article class="rounded-2xl border border-navy/10 bg-white p-5">
+							<h3 class="font-bold text-navy">Gambar raster</h3>
+							<p class="mt-2 text-sm leading-6 text-slate-600">TIFF, PNG, atau JPEG dapat digunakan sesuai kebutuhan. Periksa ukuran piksel pada ukuran cetak akhir; JPEG tidak menyimpan transparansi dan kompresi dapat memengaruhi detail.</p>
+						</article>
+					</div>
+					<p class="mt-4 text-sm leading-6 text-slate-600">Format yang diterima berbeda menurut perangkat lunak alur kerja. Tanyakan versi, pengaturan PDF, dan cara mengemas gambar sebelum mengekspor master final.</p>
+				</section>
+
+				<section id="resolusi" class="scroll-mt-6" aria-labelledby="resolution-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">02 / Resolusi gambar</p>
+					<h2 id="resolution-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Periksa resolusi pada ukuran jadi.</h2>
+					<p class="mt-4 text-sm leading-7 text-slate-600">
+						Resolusi efektif bergantung pada dimensi piksel, skala penempatan, detail gambar, perangkat, serta jarak pandang. Sekitar 300 ppi pada ukuran akhir sering dipakai sebagai acuan untuk materi yang dilihat dekat, tetapi bukan aturan universal. Materi format besar yang dilihat dari jauh dapat memiliki kebutuhan berbeda. Hindari memperbesar gambar kecil tanpa memeriksa ketajamannya.
+					</p>
+					<div class="mt-4 rounded-2xl bg-warm-cream p-5">
+						<h3 class="font-bold text-navy">Cara memeriksa</h3>
+						<p class="mt-2 text-sm leading-6 text-slate-600">Tentukan ukuran cetak akhir, letakkan gambar pada skala tersebut, lalu konfirmasi resolusi minimum yang diminta operator atau penyedia jasa.</p>
+					</div>
+				</section>
+
+				<section id="rgb-cmyk" class="scroll-mt-6" aria-labelledby="color-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">03 / Mode warna</p>
+					<h2 id="color-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">RGB di layar, CMYK pada banyak proses cetak.</h2>
+					<p class="mt-4 text-sm leading-7 text-slate-600">
+						RGB menggabungkan cahaya pada layar; CMYK membentuk warna dengan tinta. Rentang warna dan tampilan media berbeda, jadi warna yang terlihat di monitor tidak selalu dapat direproduksi persis. Profil CMYK bergantung pada mesin, tinta, dan bahan—jangan mengonversi dengan profil acak. Tanyakan profil atau pengaturan ekspor yang disarankan, serta kapan proof warna tersedia.
+					</p>
+					<p class="mt-3 text-sm leading-7 text-slate-600">Untuk sablon yang menggunakan tinta warna khusus, tanyakan apakah artwork perlu memisahkan warna spot atau layer tersendiri.</p>
+				</section>
+
+				<section id="bleed-area-aman" class="scroll-mt-6" aria-labelledby="bleed-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">04 / Bleed dan area aman</p>
+					<h2 id="bleed-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Siapkan ruang untuk potong dan toleransi.</h2>
+					<p class="mt-4 text-sm leading-7 text-slate-600">
+						Bleed adalah kelanjutan warna atau gambar melewati garis potong agar tidak muncul tepi putih setelah pemotongan. Area aman menjaga teks dan elemen penting tidak terlalu dekat dengan garis potong, lipat, atau batas cetak. Nilai bleed dan jarak aman berbeda berdasarkan produk dan alur finishing; gunakan template dari penyedia jasa, bukan angka asumsi.
+					</p>
+					<ul class="mt-4 space-y-2 text-sm leading-6 text-slate-600">
+						<li class="flex gap-2"><span class="text-ink-orange-strong" aria-hidden="true">•</span>Pastikan ukuran dokumen membedakan ukuran jadi dan area bleed.</li>
+						<li class="flex gap-2"><span class="text-ink-orange-strong" aria-hidden="true">•</span>Jauhkan nomor, logo, dan teks penting dari potongan serta garis lipat.</li>
+						<li class="flex gap-2"><span class="text-ink-orange-strong" aria-hidden="true">•</span>Untuk stiker, minta format garis potong terpisah dari artwork.</li>
+					</ul>
+				</section>
+
+				<section id="font-transparansi" class="scroll-mt-6" aria-labelledby="font-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">05 / Font dan transparansi</p>
+					<h2 id="font-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Pastikan elemen terbuka dengan benar.</h2>
+					<div class="mt-4 grid gap-3 sm:grid-cols-2">
+						<div class="rounded-2xl border border-navy/10 bg-white p-5">
+							<h3 class="font-bold text-navy">Font</h3>
+							<p class="mt-2 text-sm leading-6 text-slate-600">Sematkan font dalam PDF atau ubah menjadi outline bila diminta. Simpan file sumber yang masih dapat diedit sebelum mengubah teks menjadi bentuk.</p>
+						</div>
+						<div class="rounded-2xl border border-navy/10 bg-white p-5">
+							<h3 class="font-bold text-navy">Transparansi</h3>
+							<p class="mt-2 text-sm leading-6 text-slate-600">Periksa efek transparan, blend, dan bayangan saat ekspor. Minta alur kerja yang sesuai jika RIP atau mesin memerlukan transparansi diratakan.</p>
+						</div>
+					</div>
+				</section>
+
+				<section id="teknik-cetak" class="scroll-mt-6" aria-labelledby="technique-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">06 / Menyiapkan berdasarkan teknik</p>
+					<h2 id="technique-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Sablon dan digital printing.</h2>
+					<div class="mt-4 grid gap-4 md:grid-cols-2">
+						<article id="persiapan-sablon" class="scroll-mt-6 rounded-2xl bg-navy p-5 text-white sm:p-6">
+							<h3 class="text-lg font-bold">Untuk sablon</h3>
+							<ul class="mt-3 space-y-2 text-sm leading-6 text-white/75">
+								<li>Konfirmasi ukuran bidang, warna kain, dan warna tinta yang direncanakan.</li>
+								<li>Siapkan warna spot atau pemisahan warna bila proses membutuhkannya.</li>
+								<li>Perbesar detail tipis dan teks kecil agar dapat ditinjau sebelum pembuatan screen.</li>
+								<li>Untuk DTF/DTG, tanyakan ukuran piksel, transparansi, dan mode warna yang diterima.</li>
+							</ul>
+							<a href="/produk/kaos-sablon/" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-ink-orange hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Lihat panduan kaos sablon →</a>
+						</article>
+						<article id="persiapan-digital" class="scroll-mt-6 rounded-2xl border border-navy/10 bg-white p-5 sm:p-6">
+							<h3 class="text-lg font-bold text-navy">Untuk digital printing</h3>
+							<ul class="mt-3 space-y-2 text-sm leading-6 text-slate-600">
+								<li>Atur ukuran dan orientasi halaman sesuai ukuran jadi atau skala yang disepakati.</li>
+								<li>Pastikan gambar memiliki resolusi efektif sesuai jarak pandang.</li>
+								<li>Tanyakan profil warna, bleed, format PDF, dan opsi proof.</li>
+								<li>Periksa area potong, lipatan, serta garis potong khusus bila produk memerlukannya.</li>
+							</ul>
+							<a href="/produk/banner-spanduk/" class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">Lihat panduan banner →</a>
+						</article>
+					</div>
+				</section>
+
+				<section aria-labelledby="final-check-title">
+					<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">Daftar pemeriksaan</p>
+					<h2 id="final-check-title" class="mt-2 text-2xl font-black tracking-[-0.04em] text-navy sm:text-3xl">Sebelum mengirim file final.</h2>
+					<ul class="mt-4 grid gap-3 sm:grid-cols-2">
+						{fileChecklist.map((item) => (
+							<li class="flex gap-3 rounded-xl border border-navy/10 bg-white p-4 text-sm leading-6 text-slate-600">
+								<span class="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-warm-cream text-xs font-bold text-navy" aria-hidden="true">✓</span>
+								{item}
+							</li>
+						))}
+					</ul>
+				</section>
+			</div>
+
+			<aside class="h-fit rounded-2xl bg-warm-cream p-5 sm:p-6 lg:sticky lg:top-6">
+				<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange-strong">Lanjutkan membaca</p>
+				<h2 class="mt-2 text-xl font-black tracking-[-0.03em] text-navy">Hubungkan panduan dengan kebutuhan.</h2>
+				<ul class="mt-4 space-y-3 text-sm font-semibold text-navy">
+					<li><a class="hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange" href="/produk/">Jelajahi katalog produk →</a></li>
+					<li><a class="hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange" href="/layanan/">Kenali teknik cetak →</a></li>
+					<li><a class="hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange" href="/artikel/mengenal-jenis-jenis-sablon-kaos/">Mengenal jenis sablon kaos →</a></li>
+					<li><a class="hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange" href="/artikel/perbedaan-dtf-dan-dtg/">Perbedaan DTF dan DTG →</a></li>
+					<li><a class="hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange" href="/artikel/mengenal-digital-printing/">Mengenal digital printing →</a></li>
+				</ul>
+			</aside>
+		</div>
+	</main>
+	<SiteFooter homePrefix="/" />
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import PrintingServiceCard from "../../components/PrintingServiceCard.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { printingServices } from "../../data/printing-services";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Layanan dan Teknik Percetakan"
+	description="Pahami karakter, kelebihan, batasan, dan penggunaan yang sesuai untuk sablon manual, digital printing, offset, DTF, DTG, dan cetak merchandise."
+>
+	<SiteHeader homePrefix="/" />
+	<header class="border-b border-navy/10 bg-warm-cream">
+		<div class="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-12">
+			<Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Layanan cetak", href: "/layanan/" }]} />
+		</div>
+		<div class="mx-auto max-w-7xl px-5 pb-10 pt-5 sm:px-8 sm:pb-14 lg:px-12">
+			<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Mengenal proses</p>
+			<h1 class="mt-3 max-w-3xl text-4xl font-black tracking-[-0.055em] text-navy sm:text-5xl">Setiap teknik punya karakter.</h1>
+			<p class="mt-4 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">
+				Pahami cara kerja dan batasan umum tiap metode sebagai bekal diskusi. Ketersediaan bahan, warna, ukuran, dan finishing bergantung pada perangkat serta spesifikasi produksi.
+			</p>
+		</div>
+	</header>
+
+	<main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+		<nav aria-label="Daftar teknik cetak" class="mb-8 flex flex-wrap gap-2">
+			{printingServices.map((service) => (
+				<a
+					href={`#${service.id}`}
+					class="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-ink-orange hover:bg-ink-orange/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange"
+				>
+					{service.name}
+				</a>
+			))}
+		</nav>
+
+		<div class="grid gap-4 lg:grid-cols-2">
+			{printingServices.map((service) => <PrintingServiceCard service={service} />)}
+		</div>
+
+		<section class="mt-12 rounded-2xl bg-navy p-6 text-white sm:p-8" aria-labelledby="compare-services-title">
+			<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange">Sebelum memilih</p>
+			<h2 id="compare-services-title" class="mt-2 text-2xl font-black tracking-[-0.04em] sm:text-3xl">Bandingkan dengan spesifikasi yang sama.</h2>
+			<p class="mt-3 max-w-3xl text-sm leading-6 text-white/70">
+				Sampaikan ukuran jadi, jumlah, material, warna, finishing, dan tenggat yang dibutuhkan. Faktor-faktor tersebut memengaruhi kelayakan teknik dan perhitungan biaya; minta rincian dari penyedia jasa pilihanmu.
+			</p>
+			<div class="mt-6 flex flex-wrap gap-3">
+				<a href="/produk/" class="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink-orange px-5 py-3 text-sm font-bold text-navy hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+					Jelajahi katalog produk <span aria-hidden="true">→</span>
+				</a>
+				<a href="/panduan/" class="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange">
+					Persiapan file desain <span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</section>
+	</main>
+	<SiteFooter homePrefix="/" />
+</BaseLayout>

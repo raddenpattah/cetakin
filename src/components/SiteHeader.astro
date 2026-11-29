@@ -1,0 +1,75 @@
+---
+interface Props {
+	homePrefix?: string;
+}
+
+const { homePrefix = "" } = Astro.props;
+const homeHref = (anchor: string) => `${homePrefix}${anchor}`;
+const navigation = [
+	{ label: "Beranda", href: homeHref("#beranda") },
+	{ label: "Produk", href: "/produk/" },
+	{ label: "Layanan", href: "/layanan/" },
+	{ label: "Panduan", href: "/panduan/" },
+	{ label: "Artikel", href: "/artikel/" },
+	{ label: "Tentang", href: homeHref("#tentang") },
+];
+---
+
+<header class="relative z-20 border-b border-navy/10 bg-white">
+	<div class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 sm:px-8 lg:px-12">
+		<a href={homeHref("#beranda")} class="inline-flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange" aria-label="CETAKIN — kembali ke beranda">
+			<span class="flex size-10 items-center justify-center rounded-full bg-navy text-lg font-black text-white" aria-hidden="true">C</span>
+			<span class="text-xl font-black tracking-[-0.07em] text-navy">CETAKIN<span class="text-ink-orange-strong">.</span></span>
+		</a>
+
+		<nav aria-label="Navigasi utama" class="hidden items-center gap-5 xl:flex">
+			{navigation.map((item) => (
+				<a
+					href={item.href}
+					class="text-sm font-semibold text-navy/75 transition-colors hover:text-ink-orange-strong focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange"
+				>
+					{item.label}
+				</a>
+			))}
+		</nav>
+
+		<div class="flex items-center gap-3">
+			<a href="/produk/" class="hidden rounded-full bg-ink-orange px-5 py-3 text-sm font-bold text-navy transition-colors hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange sm:inline-flex">
+				Jelajahi produk <span class="ml-2" aria-hidden="true">↗</span>
+			</a>
+			<details class="mobile-navigation group relative xl:hidden">
+				<summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-navy/15 text-navy transition-colors hover:bg-warm-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange" aria-label="Menu navigasi">
+					<svg class="size-5 group-open:hidden" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+					</svg>
+					<svg class="hidden size-5 group-open:block" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+						<path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+					</svg>
+				</summary>
+				<nav aria-label="Navigasi seluler" class="absolute right-0 top-[calc(100%+0.75rem)] flex min-w-64 flex-col gap-1 rounded-2xl border border-navy/10 bg-white p-3 shadow-xl">
+					{navigation.map((item) => (
+						<a
+							href={item.href}
+							class="rounded-xl px-4 py-3 text-sm font-semibold text-navy transition-colors hover:bg-warm-cream focus-visible:outline-2 focus-visible:outline-ink-orange"
+						>
+							{item.label}
+						</a>
+					))}
+					<a href="/produk/" class="mt-1 rounded-xl bg-ink-orange px-4 py-3 text-sm font-bold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange">
+						Jelajahi katalog <span class="ml-1" aria-hidden="true">↗</span>
+					</a>
+				</nav>
+			</details>
+		</div>
+	</div>
+</header>
+
+<script>
+	const mobileNavigation = document.querySelector<HTMLDetailsElement>(".mobile-navigation");
+
+	mobileNavigation?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+		link.addEventListener("click", () => {
+			mobileNavigation.open = false;
+		});
+	});
+</script>

@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { articlePath } from "../utils/articles";
+
+interface Props {
+	article: CollectionEntry<"articles">;
+	headingLevel?: "h2" | "h3";
+}
+
+const { article, headingLevel = "h2" } = Astro.props;
+const { data } = article;
+const headingClass = "mt-3 text-xl font-bold leading-snug tracking-[-0.03em] text-navy";
+const publishedDate = new Intl.DateTimeFormat("id-ID", {
+	day: "numeric",
+	month: "long",
+	year: "numeric",
+}).format(data.publishDate);
+---
+
+<article class="group h-full">
+	<a
+		href={articlePath(article.id)}
+		class="flex h-full flex-col rounded-2xl border border-navy/10 bg-white p-3 transition duration-200 hover:-translate-y-1 hover:border-navy/25 hover:shadow-[0_18px_50px_-30px_rgba(23,43,70,0.4)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange"
+	>
+		<div class="aspect-[1.65/1] overflow-hidden rounded-xl bg-warm-cream" aria-hidden="true">
+			<Image
+				src={data.featuredImage}
+				alt=""
+				width={720}
+				height={436}
+				fit="cover"
+				format="webp"
+				loading="lazy"
+				decoding="async"
+				class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+			/>
+		</div>
+		<div class="flex flex-1 flex-col px-3 pb-3 pt-5">
+			<div class="flex flex-wrap items-center justify-between gap-2">
+				<p class="text-xs font-bold uppercase tracking-[0.14em] text-ink-orange-strong">{data.category}</p>
+				<time class="text-xs text-slate-500" datetime={data.publishDate.toISOString()}>{publishedDate}</time>
+			</div>
+			{headingLevel === "h3" ? (
+				<h3 class={headingClass}>{data.title}</h3>
+			) : (
+				<h2 class={headingClass}>{data.title}</h2>
+			)}
+			<p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{data.description}</p>
+			<span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-navy">
+				Baca artikel
+				<span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+			</span>
+		</div>
+	</a>
+</article>

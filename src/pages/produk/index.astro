@@ -1,0 +1,186 @@
+---
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import { getProductCategoryName, productCategories, products } from "../../data/products";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const categories = productCategories.map((category) => ({
+	...category,
+	name: getProductCategoryName(category.slug),
+}));
+---
+
+<BaseLayout
+	title="Katalog Produk Cetak"
+	description="Jelajahi panduan produk sablon dan percetakan, pilihan bahan, teknik produksi, persiapan file, serta hal yang perlu dikonsultasikan."
+>
+	<SiteHeader homePrefix="/" />
+	<header class="border-b border-navy/10 bg-warm-cream">
+		<div class="mx-auto max-w-7xl px-5 py-5 sm:px-8 lg:px-12">
+			<Breadcrumb items={[{ label: "Beranda", href: "/" }, { label: "Produk", href: "/produk/" }]} />
+		</div>
+	</header>
+	<main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-14 lg:px-12">
+		<header class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+			<div class="max-w-3xl">
+				<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Referensi produk cetak</p>
+				<h1 class="mt-3 text-4xl font-black tracking-[-0.055em] text-navy sm:text-5xl">Dari kebutuhan, pilih produknya.</h1>
+				<p class="mt-4 text-base leading-7 text-slate-600 sm:text-lg">
+					Kenali fungsi, pilihan material, teknik produksi, dan persiapan desain sebelum membahas spesifikasi dengan penyedia jasa.
+				</p>
+			</div>
+			<a href="/layanan/" class="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">
+				Pahami layanan cetak <span aria-hidden="true">→</span>
+			</a>
+		</header>
+
+		<nav aria-label="Kategori produk" class="mt-8 flex flex-wrap gap-2">
+			<a
+				href="/produk/"
+				data-category-filter=""
+				aria-current="true"
+				class="product-category-link rounded-full border border-navy/15 bg-navy px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange"
+			>
+				Semua produk
+			</a>
+			{categories.map((category) => (
+				<a
+					href={`/produk/?kategori=${category.slug}`}
+					data-category-filter={category.slug}
+					class="product-category-link rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange"
+				>
+					{category.name}
+				</a>
+			))}
+		</nav>
+
+		<form role="search" aria-label="Cari produk" action="/produk/" method="get" class="mt-8 grid gap-3 rounded-2xl border border-navy/10 bg-white p-4 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,0.65fr)_auto] sm:items-end sm:p-5">
+			<div>
+				<label for="product-search" class="text-sm font-bold text-navy">Cari produk</label>
+				<input
+					id="product-search"
+					name="q"
+					type="search"
+					placeholder="Contoh: bahan, stiker, kaos..."
+					class="mt-2 min-h-12 w-full min-w-0 rounded-xl border border-navy/20 bg-warm-cream px-4 text-base text-navy placeholder:text-slate-500 focus:border-navy focus:outline-2 focus:outline-offset-2 focus:outline-ink-orange"
+				/>
+			</div>
+			<div>
+				<label for="product-category" class="text-sm font-bold text-navy">Kategori</label>
+				<select
+					id="product-category"
+					name="kategori"
+					class="mt-2 min-h-12 w-full min-w-0 rounded-xl border border-navy/20 bg-warm-cream px-4 text-base text-navy focus:border-navy focus:outline-2 focus:outline-offset-2 focus:outline-ink-orange"
+				>
+					<option value="">Semua kategori</option>
+					{categories.map((category) => <option value={category.slug}>{category.name}</option>)}
+				</select>
+			</div>
+			<button type="submit" class="min-h-12 rounded-xl bg-navy px-5 text-sm font-bold text-white transition-colors hover:bg-navy/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange">
+				Cari
+			</button>
+			<p id="product-search-status" class="text-sm text-slate-600 sm:col-span-3" aria-live="polite">
+				{products.length} produk tersedia.
+			</p>
+		</form>
+
+		<div id="product-results" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{products.map((product, index) => {
+				const searchValue = [
+					product.name,
+					product.description,
+					product.uses,
+					getProductCategoryName(product.category),
+					...product.materials,
+					...product.techniques,
+				].join(" ");
+
+				return (
+					<div data-product-item data-category={product.category} data-search={searchValue}>
+						<ProductCard product={product} index={index} />
+					</div>
+				);
+			})}
+		</div>
+		<p id="product-search-empty" class="mt-8 hidden rounded-2xl bg-warm-cream p-6 text-slate-600" role="status">
+			Produk tidak ditemukan. Coba kata kunci atau kategori lain.
+		</p>
+
+		<section class="mt-12 flex flex-col gap-4 rounded-2xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="product-guide-title">
+			<div class="max-w-2xl">
+				<p class="text-xs font-bold uppercase tracking-[0.18em] text-ink-orange">Bekal sebelum produksi</p>
+				<h2 id="product-guide-title" class="mt-2 text-2xl font-black tracking-[-0.04em] sm:text-3xl">Desain siap, diskusi lebih jelas.</h2>
+				<p class="mt-2 text-sm leading-6 text-white/70">Gunakan panduan file untuk memeriksa format, warna, resolusi, bleed, dan detail produksi.</p>
+			</div>
+			<a href="/panduan/" class="inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-ink-orange px-5 py-3 text-sm font-bold text-navy hover:bg-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+				Buka panduan file <span aria-hidden="true">↗</span>
+			</a>
+		</section>
+	</main>
+	<SiteFooter homePrefix="/" />
+</BaseLayout>
+
+<script>
+	const searchInput = document.querySelector<HTMLInputElement>("#product-search");
+	const categorySelect = document.querySelector<HTMLSelectElement>("#product-category");
+	const searchStatus = document.querySelector<HTMLElement>("#product-search-status");
+	const emptyMessage = document.querySelector<HTMLElement>("#product-search-empty");
+	const productItems = Array.from(
+		document.querySelectorAll<HTMLElement>("[data-product-item]"),
+	);
+	const categoryLinks = Array.from(
+		document.querySelectorAll<HTMLAnchorElement>("[data-category-filter]"),
+	);
+
+	function normalizeSearchText(value: string): string {
+		return value
+			.normalize("NFD")
+			.replace(/[\u0300-\u036f]/g, "")
+			.toLocaleLowerCase("id-ID");
+	}
+
+	function updateProductResults(): void {
+		const query = normalizeSearchText(searchInput?.value.trim() ?? "");
+		const selectedCategory = categorySelect?.value ?? "";
+		let visibleCount = 0;
+
+		for (const item of productItems) {
+			const matchesQuery = normalizeSearchText(item.dataset.search ?? "").includes(query);
+			const matchesCategory =
+				!selectedCategory || item.dataset.category === selectedCategory;
+			const matches = matchesQuery && matchesCategory;
+			item.hidden = !matches;
+			if (matches) visibleCount += 1;
+		}
+
+		if (searchStatus) {
+			searchStatus.textContent = query || selectedCategory
+				? `${visibleCount} produk ditemukan.`
+				: `${visibleCount} produk tersedia.`;
+		}
+		emptyMessage?.classList.toggle("hidden", visibleCount > 0);
+
+		for (const link of categoryLinks) {
+			const active = link.dataset.categoryFilter === selectedCategory;
+			link.setAttribute("aria-current", active ? "true" : "false");
+			link.classList.toggle("bg-navy", active);
+			link.classList.toggle("text-white", active);
+			link.classList.toggle("bg-white", !active);
+		}
+	}
+
+	searchInput?.addEventListener("input", updateProductResults);
+	categorySelect?.addEventListener("change", updateProductResults);
+
+	const params = new URLSearchParams(window.location.search);
+	if (searchInput) searchInput.value = params.get("q") ?? "";
+	if (
+		categorySelect &&
+		Array.from(categorySelect.options).some((option) => option.value === params.get("kategori"))
+	) {
+		categorySelect.value = params.get("kategori") ?? "";
+	}
+	updateProductResults();
+</script>

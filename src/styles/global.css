@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+	--font-sans: "Inter", "Aptos", "Segoe UI", sans-serif;
+	--color-navy: #172b46;
+	--color-ink-orange: #f28c38;
+	--color-ink-orange-strong: #984b0a;
+	--color-warm-cream: #faf8f3;
+}
+
+:root {
+	color-scheme: light;
+	font-family: var(--font-sans);
+	color: var(--color-navy);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	scroll-behavior: smooth;
+	scroll-padding-top: 1.5rem;
+	background: var(--color-warm-cream);
+}
+
+body {
+	margin: 0;
+}
+
+img {
+	display: block;
+}
+
+img,
+svg {
+	max-width: 100%;
+}
+
+::selection {
+	color: var(--color-navy);
+	background: var(--color-ink-orange);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		scroll-behavior: auto;
+	}
+}

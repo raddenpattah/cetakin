@@ -1,0 +1,360 @@
+---
+import ArticleCard from "../components/ArticleCard.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { sortArticlesByDate } from "../utils/articles";
+
+const articles = sortArticlesByDate(
+	await getCollection("articles", ({ data }) => !data.draft),
+).slice(0, 3);
+
+const categories = [
+	{
+		number: "01",
+		title: "Sablon kaos",
+		description: "Kenali bahan dan teknik untuk apparel.",
+		href: "/produk/?kategori=sablon-kaos",
+		mark: "S",
+	},
+	{
+		number: "02",
+		title: "Digital printing",
+		description: "Cetak visual untuk kebutuhan beragam.",
+		href: "/layanan/#digital-printing",
+		mark: "D",
+	},
+	{
+		number: "03",
+		title: "Offset printing",
+		description: "Pahami proses cetak untuk publikasi.",
+		href: "/layanan/#offset-printing",
+		mark: "O",
+	},
+	{
+		number: "04",
+		title: "Merchandise",
+		description: "Benda personal untuk ide dan komunitas.",
+		href: "/produk/?kategori=merchandise",
+		mark: "M",
+	},
+	{
+		number: "05",
+		title: "Produk promosi",
+		description: "Kenali pilihan untuk materi promosi.",
+		href: "/produk/?kategori=produk-promosi",
+		mark: "P",
+	},
+];
+
+const guides = [
+	{
+		id: "panduan-bahan",
+		number: "01",
+		label: "Bahan",
+		title: "Mulai dari bahan yang akan digunakan",
+		description:
+			"Untuk kaos, pertimbangkan komposisi serat, ketebalan, rasa kain, dan aktivitas pemakainya. Untuk kertas, pikirkan fungsi, tekstur, serta kesan yang ingin ditampilkan.",
+	},
+	{
+		id: "panduan-teknik",
+		number: "02",
+		label: "Teknik",
+		title: "Pilih proses sesuai desain dan kebutuhan",
+		description:
+			"Sablon, digital printing, dan offset memiliki proses serta pertimbangan yang berbeda. Diskusikan jumlah, ukuran, warna, bahan, dan waktu pengerjaan sebelum menentukan teknik.",
+	},
+	{
+		id: "panduan-file",
+		number: "03",
+		label: "File desain",
+		title: "Siapkan desain agar mudah ditinjau",
+		description:
+			"Pastikan ukuran desain sesuai bidang cetak, teks sudah diperiksa, dan gambar memiliki resolusi yang memadai. Tanyakan format file yang diterima kepada penyedia jasa pilihanmu.",
+	},
+	{
+		id: "panduan-memilih",
+		number: "04",
+		label: "Memilih jasa",
+		title: "Bandingkan detail, bukan hanya harga",
+		description:
+			"Minta rincian bahan, teknik, jumlah, waktu pengerjaan, dan biaya tambahan. Contoh hasil serta komunikasi yang jelas membantu menyamakan ekspektasi sebelum produksi.",
+	},
+];
+---
+
+<BaseLayout
+	title="CETAKIN — Ide Bagus, Cetak Bagus."
+	description="Temukan inspirasi sablon, percetakan, bahan, dan teknik cetak. CETAKIN membantu UMKM dan kreator Indonesia memahami proses dari ide sampai hasil cetak."
+>
+	<a href="#konten-utama" class="sr-only z-50 rounded-full bg-white px-5 py-3 font-bold text-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:outline-2 focus:outline-ink-orange">
+		Lewati ke konten utama
+	</a>
+	<SiteHeader />
+
+	<main id="konten-utama">
+		<section id="beranda" aria-labelledby="hero-title" class="overflow-hidden bg-warm-cream">
+			<div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-16 pt-12 sm:px-8 sm:pb-20 sm:pt-16 lg:grid-cols-[0.94fr_1.06fr] lg:gap-10 lg:px-12 lg:py-20">
+				<div class="relative z-10">
+					<p class="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-navy/65 sm:text-sm">
+						<span class="h-px w-8 bg-ink-orange"></span>
+						Ruang temu ide dan dunia cetak
+					</p>
+					<h1 id="hero-title" class="max-w-2xl text-[clamp(2.85rem,5vw,4.25rem)] font-black leading-[0.98] tracking-[-0.065em] text-navy">
+						Dari ide di kepala,<br />
+						jadi karya yang <span class="text-ink-orange-strong">dipegang.</span>
+					</h1>
+					<p class="mt-6 text-lg font-bold tracking-[-0.02em] text-navy sm:text-xl">Ide Bagus, Cetak Bagus.</p>
+					<p class="mt-4 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+						Temukan inspirasi, pahami bahan dan teknik, lalu siapkan kebutuhan cetakmu dengan lebih percaya diri.
+					</p>
+					<div class="mt-8 flex flex-wrap items-center gap-3">
+						<a href="/produk/" class="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-navy/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange">
+							Jelajahi kategori
+							<span aria-hidden="true">↗</span>
+						</a>
+						<a href="/panduan/" class="inline-flex min-h-12 items-center justify-center rounded-full px-5 py-3 text-sm font-bold text-navy transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange">
+							Baca panduan
+						</a>
+					</div>
+					<div class="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-navy/15 pt-5 text-sm font-semibold text-navy/70">
+						<span class="inline-flex items-center gap-2"><span class="size-1.5 rounded-full bg-ink-orange"></span>Inspirasi produk</span>
+						<span class="inline-flex items-center gap-2"><span class="size-1.5 rounded-full bg-ink-orange"></span>Wawasan proses cetak</span>
+						<span class="inline-flex items-center gap-2"><span class="size-1.5 rounded-full bg-ink-orange"></span>Panduan untuk UMKM</span>
+					</div>
+				</div>
+
+				<figure class="relative mx-auto w-full max-w-[42rem]">
+					<div class="absolute -right-4 top-8 z-10 rounded-full bg-ink-orange px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-navy shadow-sm sm:right-2 sm:top-12 sm:px-5 sm:py-3">
+						Dari sketsa ke bentuk
+					</div>
+					<img
+						src="/images/hero-print-studio.svg"
+						alt="Ilustrasi kaos bersablon, lembar desain, dan tinta di studio percetakan."
+						width="680"
+						height="600"
+						fetchpriority="high"
+						decoding="async"
+						class="w-full rounded-[1.5rem] shadow-[0_30px_90px_-40px_rgba(23,43,70,0.5)] sm:rounded-[2rem]"
+					/>
+					<figcaption class="mt-3 flex items-center justify-between gap-4 px-1 text-xs font-semibold uppercase tracking-[0.13em] text-navy/55">
+						<span>Ide Bagus, Cetak Bagus.</span>
+						<span>Catatan CETAKIN / 01</span>
+					</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section id="kategori" aria-labelledby="category-title" class="bg-white py-16 sm:py-20">
+			<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+				<div class="mb-8 flex flex-col gap-3 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+					<div>
+						<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Mulai dari kebutuhanmu</p>
+						<h2 id="category-title" class="mt-3 text-3xl font-black tracking-[-0.05em] text-navy sm:text-4xl">Jelajahi dunia cetak.</h2>
+					</div>
+					<p class="max-w-md text-sm leading-6 text-slate-600 sm:text-base">Cari tahu pilihan produk dan proses yang bisa mendukung ide kreatif maupun kebutuhan usahamu.</p>
+				</div>
+
+				<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+					{categories.map((category) => (
+						<a
+							href={category.href}
+							class="group flex min-h-44 flex-col rounded-2xl border border-navy/10 bg-warm-cream p-4 transition duration-200 hover:-translate-y-1 hover:border-ink-orange/50 hover:bg-white hover:shadow-[0_16px_40px_-30px_rgba(23,43,70,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-orange sm:min-h-48 sm:p-5"
+						>
+							<span class="flex size-10 items-center justify-center rounded-full bg-navy text-sm font-black text-white transition-colors group-hover:bg-ink-orange group-hover:text-navy" aria-hidden="true">{category.mark}</span>
+							<span class="mt-5 text-base font-bold leading-snug text-navy sm:text-lg">{category.title}</span>
+							<span class="mt-2 text-xs leading-5 text-slate-600 sm:text-sm">{category.description}</span>
+							<span class="mt-auto self-end pt-3 text-xs font-bold text-ink-orange-strong">{category.number} <span aria-hidden="true">↗</span></span>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<section id="sablon" aria-labelledby="screenprint-title" class="bg-navy py-16 text-white sm:py-20">
+			<div class="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-12">
+				<div class="relative overflow-hidden rounded-[1.5rem] bg-[#243d5c] p-6 sm:rounded-[2rem] sm:p-10">
+					<div class="absolute -right-14 -top-20 size-56 rounded-full border border-white/10"></div>
+					<div class="absolute -right-5 -top-11 size-36 rounded-full border border-white/10"></div>
+					<div class="relative flex aspect-[1.25/1] items-center justify-center">
+						<svg class="h-full w-full max-w-lg" viewBox="0 0 520 390" fill="none" role="img" aria-labelledby="shirt-art-title">
+							<title id="shirt-art-title">Ilustrasi kaos dan pola sablon berlapis</title>
+							<path d="m160 67-46 19-64 52 43 47 39-30v155h256V155l39 30 43-47-64-52-46-19c-15 32-48 49-100 49S175 99 160 67Z" fill="#FAF8F3"/>
+							<path d="M206 70c9 24 27 36 54 36s45-12 54-36" stroke="#172B46" stroke-width="8" stroke-linecap="round"/>
+							<path d="M224 159h72m-36-36v73" stroke="#F28C38" stroke-width="15" stroke-linecap="round"/>
+							<path d="M91 305h338" stroke="#F28C38" stroke-width="2" stroke-dasharray="5 9"/>
+							<circle cx="92" cy="305" r="7" fill="#F28C38"/>
+							<circle cx="429" cy="305" r="7" fill="#F28C38"/>
+							<text x="92" y="338" fill="#FAF8F3" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">KAIN</text>
+							<text x="345" y="338" fill="#FAF8F3" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2">CETAKAN</text>
+							<path d="M95 50v20m-10-10h20M415 61v20m-10-10h20" stroke="#F28C38" stroke-width="3" stroke-linecap="round"/>
+						</svg>
+					</div>
+					<div class="relative flex items-center justify-between border-t border-white/15 pt-4 text-xs font-bold uppercase tracking-[0.16em] text-white/65">
+						<span>Teknik bertemu bahan</span>
+						<span>02 / Sablon</span>
+					</div>
+				</div>
+
+				<div class="py-2">
+					<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange">Kenali prosesnya</p>
+					<h2 id="screenprint-title" class="mt-4 max-w-xl text-3xl font-black leading-tight tracking-[-0.05em] sm:text-4xl lg:text-5xl">
+						Sablon yang tepat dimulai dari <span class="text-ink-orange">kecocokan.</span>
+					</h2>
+					<p class="mt-5 max-w-xl leading-7 text-white/70">
+						Jenis kain, ukuran desain, jumlah kebutuhan, dan karakter hasil akhir adalah beberapa hal yang bisa dibicarakan sebelum produksi.
+					</p>
+					<div class="mt-8 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-2">
+						<div>
+							<p class="text-sm font-bold text-white">Bahan dan pemakaian</p>
+							<p class="mt-2 text-sm leading-6 text-white/65">Pilih kain dengan mempertimbangkan kenyamanan, tujuan, dan cara perawatannya.</p>
+						</div>
+						<div>
+							<p class="text-sm font-bold text-white">Teknik dan desain</p>
+							<p class="mt-2 text-sm leading-6 text-white/65">Tanyakan batas warna, ukuran bidang, dan detail desain untuk teknik yang dipilih.</p>
+						</div>
+					</div>
+					<a href="/layanan/#sablon-manual" class="mt-8 inline-flex items-center gap-3 rounded-full border border-white/30 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-ink-orange hover:bg-ink-orange hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-orange">
+						Pahami teknik sablon <span aria-hidden="true">→</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<section id="percetakan" aria-labelledby="print-title" class="bg-warm-cream py-16 sm:py-20">
+			<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+				<div class="mb-9 grid gap-4 sm:mb-12 sm:grid-cols-[1fr_auto] sm:items-end">
+					<div>
+						<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Banyak format, banyak kemungkinan</p>
+						<h2 id="print-title" class="mt-3 max-w-2xl text-3xl font-black tracking-[-0.05em] text-navy sm:text-4xl">Temukan cara cetak yang sesuai.</h2>
+					</div>
+					<p class="max-w-sm text-sm leading-6 text-slate-600 sm:text-base">Pahami karakter setiap proses sebelum menentukan pilihan bersama penyedia jasa.</p>
+				</div>
+
+				<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+					<article id="digital" class="scroll-mt-24 rounded-2xl border border-navy/10 bg-white p-6 sm:p-7">
+						<div class="flex items-start justify-between gap-4">
+							<span class="text-xs font-bold uppercase tracking-[0.16em] text-ink-orange-strong">01 / Cetak digital</span>
+							<svg class="size-8 text-navy" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+								<rect x="5" y="5" width="22" height="22" rx="3" stroke="currentColor" stroke-width="1.7"/>
+								<path d="M10 21 15 15l4 4 3-3 4 5H10Z" fill="#F28C38"/>
+								<circle cx="21" cy="11" r="2" fill="currentColor"/>
+							</svg>
+						</div>
+						<h3 class="mt-8 text-xl font-bold tracking-tight text-navy">Fleksibel untuk banyak kebutuhan</h3>
+						<p class="mt-3 text-sm leading-6 text-slate-600">Kenali pilihan digital printing untuk visual, materi promosi, dan kebutuhan cetak dengan variasi desain.</p>
+						<a href="/layanan/#digital-printing" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">Pelajari proses <span aria-hidden="true">→</span></a>
+					</article>
+					<article id="offset" class="scroll-mt-24 rounded-2xl border border-navy/10 bg-white p-6 sm:p-7">
+						<div class="flex items-start justify-between gap-4">
+							<span class="text-xs font-bold uppercase tracking-[0.16em] text-ink-orange-strong">02 / Cetak offset</span>
+							<svg class="size-8 text-navy" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+								<path d="M8 5h12l5 5v17H8V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+								<path d="M20 5v6h5M12 16h9m-9 4h9m-9 4h6" stroke="#F28C38" stroke-width="1.7" stroke-linecap="round"/>
+							</svg>
+						</div>
+						<h3 class="mt-8 text-xl font-bold tracking-tight text-navy">Rapi untuk kebutuhan berulang</h3>
+						<p class="mt-3 text-sm leading-6 text-slate-600">Pelajari pertimbangan jumlah, warna, dan jenis kertas untuk materi seperti kemasan, brosur, atau kartu.</p>
+						<a href="/layanan/#offset-printing" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">Pelajari proses <span aria-hidden="true">→</span></a>
+					</article>
+					<article id="merchandise" class="scroll-mt-24 rounded-2xl border border-navy/10 bg-white p-6 sm:p-7">
+						<div class="flex items-start justify-between gap-4">
+							<span class="text-xs font-bold uppercase tracking-[0.16em] text-ink-orange-strong">03 / Merchandise</span>
+							<svg class="size-8 text-navy" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+								<path d="M6 11h20v16H6zM10 11V8a6 6 0 0 1 12 0v3" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+								<path d="M12 18h8m-4-4v8" stroke="#F28C38" stroke-width="1.7" stroke-linecap="round"/>
+							</svg>
+						</div>
+						<h3 class="mt-8 text-xl font-bold tracking-tight text-navy">Benda kecil dengan cerita besar</h3>
+						<p class="mt-3 text-sm leading-6 text-slate-600">Dari tote bag hingga produk promosi, sesuaikan barang, desain, dan metode personalisasi dengan tujuanmu.</p>
+						<a href="/produk/?kategori=merchandise" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">Lihat ide produk <span aria-hidden="true">→</span></a>
+					</article>
+					<article id="promosi" class="scroll-mt-24 rounded-2xl border border-navy/10 bg-white p-6 sm:p-7">
+						<div class="flex items-start justify-between gap-4">
+							<span class="text-xs font-bold uppercase tracking-[0.16em] text-ink-orange-strong">04 / Produk promosi</span>
+							<svg class="size-8 text-navy" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+								<path d="M7 25V7m0 1h16l-4 5 4 5H7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+								<path d="m23 20 1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5-2.5-2.5 3.5-.5 1.5-3Z" fill="#F28C38"/>
+							</svg>
+						</div>
+						<h3 class="mt-8 text-xl font-bold tracking-tight text-navy">Bikin pesanmu lebih berkesan</h3>
+						<p class="mt-3 text-sm leading-6 text-slate-600">Kenali materi promosi cetak dan sesuaikan pilihan dengan identitas, audiens, serta tujuan komunikasimu.</p>
+						<a href="/produk/?kategori=produk-promosi" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">Siapkan kebutuhan <span aria-hidden="true">→</span></a>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<section id="artikel" aria-labelledby="articles-title" class="bg-white py-16 sm:py-20">
+			<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+				<div class="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+					<div>
+						<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Dari meja editorial CETAKIN</p>
+						<h2 id="articles-title" class="mt-3 text-3xl font-black tracking-[-0.05em] text-navy sm:text-4xl">Artikel terbaru.</h2>
+					</div>
+					<p class="max-w-md text-sm leading-6 text-slate-600 sm:text-base">Bacaan pilihan tentang bahan, proses, dan persiapan cetak—disusun sebagai konten panduan CETAKIN.</p>
+				</div>
+
+				<div class="grid gap-4 md:grid-cols-3">
+					{articles.map((article) => <ArticleCard article={article} />)}
+				</div>
+			</div>
+		</section>
+
+		<section id="panduan" aria-labelledby="guides-title" class="bg-[#f0ede5] py-16 sm:py-20">
+			<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+				<div class="mb-9 grid gap-4 sm:mb-12 sm:grid-cols-[1fr_auto] sm:items-end">
+					<div>
+						<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Bekal sebelum produksi</p>
+						<h2 id="guides-title" class="mt-3 max-w-2xl text-3xl font-black tracking-[-0.05em] text-navy sm:text-4xl">Panduan sederhana, keputusan lebih matang.</h2>
+					</div>
+					<p class="max-w-sm text-sm leading-6 text-slate-600 sm:text-base">Gunakan pertanyaan ini sebagai titik awal saat merencanakan kebutuhan cetak.</p>
+				</div>
+
+				<div class="grid gap-3 sm:grid-cols-2">
+					{guides.map((guide) => (
+						<article id={guide.id} class="scroll-mt-24 rounded-2xl border border-navy/10 bg-white p-5 sm:p-7">
+							<div class="flex items-center justify-between gap-4">
+								<span class="rounded-full bg-warm-cream px-3 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-navy">{guide.label}</span>
+								<span class="font-mono text-sm font-bold text-ink-orange-strong">{guide.number}</span>
+							</div>
+							<h3 class="mt-5 text-xl font-bold leading-snug tracking-[-0.03em] text-navy sm:text-2xl">{guide.title}</h3>
+							<p class="mt-3 text-sm leading-6 text-slate-600">{guide.description}</p>
+						</article>
+					))}
+				</div>
+				<a href="/panduan/" class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy hover:text-ink-orange-strong focus-visible:outline-2 focus-visible:outline-ink-orange">
+					Buka panduan persiapan file <span aria-hidden="true">→</span>
+				</a>
+			</div>
+		</section>
+
+		<section id="cta" aria-labelledby="promo-title" class="bg-ink-orange">
+			<div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-12 sm:px-8 sm:py-14 md:flex-row md:items-center md:justify-between lg:px-12">
+				<div class="max-w-2xl">
+					<p class="text-xs font-bold uppercase tracking-[0.2em] text-navy/70">Siap merencanakan cetakanmu?</p>
+					<h2 id="promo-title" class="mt-3 text-3xl font-black leading-tight tracking-[-0.05em] text-navy sm:text-4xl">Mulai dari ide. Cari tahu prosesnya.</h2>
+					<p class="mt-3 max-w-xl text-sm leading-6 text-navy/75 sm:text-base">Jelajahi berbagai kategori dan siapkan pertanyaan sebelum berbicara dengan penyedia jasa pilihanmu.</p>
+				</div>
+				<a href="/produk/" class="inline-flex min-h-12 w-fit shrink-0 items-center justify-center gap-3 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-navy/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+					Jelajahi katalog <span aria-hidden="true">↗</span>
+				</a>
+			</div>
+		</section>
+
+		<section id="tentang" aria-labelledby="about-title" class="bg-warm-cream py-14 sm:py-16">
+			<div class="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr] md:items-start lg:px-12">
+				<div>
+					<p class="text-xs font-bold uppercase tracking-[0.2em] text-ink-orange-strong">Tentang CETAKIN</p>
+					<h2 id="about-title" class="mt-3 max-w-md text-2xl font-black leading-tight tracking-[-0.04em] text-navy sm:text-3xl">Teman informasi untuk ide yang ingin dicetak.</h2>
+				</div>
+				<p class="max-w-2xl text-base leading-7 text-slate-600">
+					CETAKIN adalah platform kreatif dan pemasaran untuk dunia sablon serta percetakan Indonesia. Kami menyajikan inspirasi dan panduan agar UMKM, pelaku usaha, dan kreator dapat mengenal pilihan cetak dengan lebih baik.
+				</p>
+			</div>
+		</section>
+	</main>
+
+	<SiteFooter />
+</BaseLayout>
